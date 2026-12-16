@@ -2,850 +2,369 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lunavia · Game Developer</title>
-<meta name="description" content="Josie.B (Lunavia) · indie game developer, Founder of Team INNERMINDS, solo developer of BCKSPCE and One Final Winter, and multiplayer networking developer.">
-<meta property="og:title" content="Lunavia · Game Developer">
-<meta property="og:description" content="Indie game developer, founder of Team INNERMINDS. Currently shipping Within Time on Steam.">
-<meta property="og:image" content="timeforanewera.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Josephine .B · Lunavia</title>
+<meta name="description" content="Josephine .B (Lunavia). Indie game developer, founder of Team INNERMINDS. Within Time, OVRLOAD, BCKSPCE, One Final Winter and 2ANEND.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Josephine .B · Lunavia">
+<meta property="og:description" content="Indie game developer and founder of Team INNERMINDS. Five games, one console.">
+<meta property="og:image" content="https://lunavia.dev/media/wt-menu.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lunavia · Game Developer">
-<meta name="twitter:description" content="Indie game developer, founder of Team INNERMINDS. Currently shipping Within Time on Steam.">
-<meta name="twitter:image" content="timeforanewera.png">
 <link rel="icon" href="DEVLOGO.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-<style>
-
-/* TOKENS */
-:root {
-  --bg:      #eef5f9;
-  --surface: rgba(255,255,255,0.72);
-  --border:  rgba(255,255,255,0.9);
-  --border2: rgba(0,0,0,0.06);
-  --shadow:  0 1px 3px rgba(15,40,65,0.05), 0 8px 32px rgba(15,40,65,0.06);
-  --ink:     #0f1f2d;
-  --mid:     #4a6a82;
-  --light:   #90afc4;
-  --xlight:  #b8cfd9;
-  --accent:  #1a7aa0;
-  --ff: 'Inter', system-ui, sans-serif;
-  --fd: 'Cormorant Garamond', Georgia, serif;
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--ff); font-size: 15px; line-height: 1.65;
-  color: var(--ink); background: var(--bg);
-  overflow-x: hidden; -webkit-font-smoothing: antialiased;
-}
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-thumb { background: rgba(26,122,160,0.2); }
-a { color: inherit; text-decoration: none; }
-
-/* BACKGROUND */
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 900px 700px at 15% 10%,  rgba(140,210,240,0.28) 0%, transparent 70%),
-    radial-gradient(ellipse 700px 600px at 85% 80%,  rgba(120,195,170,0.22) 0%, transparent 70%),
-    radial-gradient(ellipse 600px 400px at 60% 20%,  rgba(180,225,245,0.18) 0%, transparent 70%),
-    var(--bg);
-}
-
-/* NAV */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  height: 56px; display: flex; align-items: center; justify-content: space-between;
-  padding: 0 40px;
-  background: rgba(238,245,249,0.82);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border-bottom: 1px solid rgba(255,255,255,0.7);
-}
-.nav-logo { font-family: var(--fd); font-size: 1.1rem; font-weight: 300; letter-spacing: 1px; color: var(--ink); }
-.nav-links { display: flex; gap: 32px; }
-.nav-link {
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--light); transition: color 0.2s;
-}
-.nav-link:hover, .nav-link.active { color: var(--ink); }
-
-/* LAYOUT */
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
-section { padding: 88px 0; position: relative; z-index: 1; }
-.label {
-  font-size: 0.65rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--accent); display: block; margin-bottom: 10px;
-}
-.heading {
-  font-family: var(--fd); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  font-weight: 300; color: var(--ink); line-height: 1.15;
-}
-.reveal {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
-}
-.reveal.in { opacity: 1; transform: none; }
-
-/* HERO */
-#hero { min-height: 100vh; padding-top: 56px; display: flex; align-items: center; }
-.hero-inner { padding: 0 40px; max-width: 1040px; margin: 0 auto; width: 100%; }
-.hero-over {
-  font-size: 0.7rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 20px; display: block;
-}
-.hero-name {
-  font-family: var(--fd);
-  font-size: clamp(4.5rem, 12vw, 9.5rem);
-  font-weight: 300; line-height: 0.9; color: var(--ink); letter-spacing: -1px;
-  margin-bottom: 32px; display: block;
-}
-.hero-name em { font-style: italic; color: var(--ink); display: block; }
-.hero-realname {
-  display: block; font-family: var(--ff);
-  font-size: clamp(0.85rem, 2vw, 1.1rem);
-  font-weight: 400; letter-spacing: 4px; text-transform: uppercase;
-  color: var(--light); margin-top: 18px; font-style: normal;
-}
-.hero-sub {
-  font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300;
-  color: var(--mid); max-width: 520px; margin-bottom: 40px; line-height: 1.7;
-}
-.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.btn-primary {
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-  padding: 13px 28px; background: var(--ink); color: #fff;
-  border: 1px solid var(--ink); transition: background 0.2s, color 0.2s; display: inline-block;
-}
-.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
-.btn-ghost {
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-  padding: 13px 28px; background: transparent; color: var(--mid);
-  border: 1px solid var(--border2); transition: border-color 0.2s, color 0.2s; display: inline-block;
-}
-.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
-.hero-scroll-hint {
-  margin-top: 60px; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--xlight); display: flex; align-items: center; gap: 12px;
-}
-.hero-scroll-hint::before { content: ''; width: 24px; height: 1px; background: var(--xlight); }
-
-/* WITHIN TIME FEATURED */
-#featured { padding: 0; }
-.wt-scene {
-  min-height: 580px; background-size: cover; background-position: center 25%;
-  position: relative; display: flex; align-items: center;
-}
-.wt-fog {
-  position: absolute; inset: 0;
-  background: linear-gradient(
-    100deg,
-    rgba(6,13,22,0.93) 0%,
-    rgba(6,13,22,0.76) 38%,
-    rgba(6,13,22,0.22) 68%,
-    transparent 100%
-  );
-}
-.wt-content-zone {
-  position: relative; z-index: 1; width: 100%;
-  max-width: 1040px; margin: 0 auto; padding: 72px 40px;
-}
-.wt-inner { max-width: 480px; }
-.wt-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
-.wt-pill {
-  font-size: 0.58rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-  padding: 3px 10px;
-  background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
-  border: 1px solid rgba(255,255,255,0.2);
-}
-.wt-pill-dev {
-  background: rgba(192,139,42,0.18); color: #dfaa58;
-  border-color: rgba(192,139,42,0.3);
-}
-.wt-title {
-  font-family: var(--fd); font-size: clamp(3.5rem, 7vw, 5.5rem);
-  font-weight: 300; color: #fff; line-height: 0.9;
-  letter-spacing: -0.5px; margin-bottom: 8px;
-}
-.wt-studio {
-  font-size: 0.68rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
-  color: rgba(255,255,255,0.38); margin-bottom: 24px; display: block;
-}
-.wt-desc {
-  font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.82; margin-bottom: 32px;
-}
-.wt-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-.wt-btn {
-  font-size: 0.7rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-  padding: 12px 24px; display: inline-block; transition: all 0.2s;
-}
-.wt-btn-primary {
-  background: rgba(255,255,255,0.95); color: #060d16; border: 1px solid transparent;
-}
-.wt-btn-primary:hover { background: #fff; }
-.wt-btn-ghost {
-  background: transparent; color: rgba(255,255,255,0.82);
-  border: 1px solid rgba(255,255,255,0.3);
-}
-.wt-btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.55); color: #fff; }
-.wt-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.stag-dim {
-  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.5px; padding: 3px 10px;
-  background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.42);
-  border: 1px solid rgba(255,255,255,0.12);
-}
-
-/* CAROUSEL */
-#projects { padding: 72px 0 0; }
-.section-head {
-  margin-bottom: 48px; padding: 0 40px;
-  max-width: 1040px; margin-left: auto; margin-right: auto;
-}
-.carousel-outer { position: relative; z-index: 1; }
-.carousel-viewport { overflow: hidden; width: 100%; }
-.carousel-track {
-  display: flex; width: 300%;
-  transition: transform 0.62s var(--ease); will-change: transform;
-}
-.slide { width: calc(100% / 3); flex-shrink: 0; }
-.slide-inner {
-  max-width: 1040px; margin: 0 auto; padding: 0 40px;
-  display: grid; grid-template-columns: 1fr 1fr; min-height: 480px;
-}
-.slide-media { overflow: hidden; position: relative; background: #d4e8f0; }
-.slide-media img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.6s var(--ease); display: block;
-}
-.slide:hover .slide-media img { transform: scale(1.04); }
-.fill-bckspce {
-  background: linear-gradient(145deg, #140d1e 0%, #2d1440 50%, #120c1a 100%);
-  display: flex; align-items: center; justify-content: center;
-}
-.fill-ovrload {
-  background: linear-gradient(145deg, #07080d 0%, #0d1018 45%, #050608 100%);
-  display: flex; align-items: center; justify-content: center;
-}
-.fill-ofw {
-  background: linear-gradient(145deg, #0a1420 0%, #162840 50%, #080e18 100%);
-  display: flex; align-items: center; justify-content: center;
-}
-.slide-content {
-  background: var(--surface); backdrop-filter: blur(20px) saturate(1.3);
-  border: 1px solid var(--border); border-left: none;
-  padding: 48px 44px;
-  display: flex; flex-direction: column; justify-content: center;
-  box-shadow: var(--shadow);
-}
-.slide-n {
-  font-size: 0.6rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--xlight); margin-bottom: 8px; display: block;
-}
-.slide-status {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 0.62rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-  margin-bottom: 16px; color: var(--mid);
-}
-.slide-status::before {
-  content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: currentColor; display: block;
-}
-.status-dev  { color: #c08b2a; }
-.status-done { color: var(--accent); }
-.status-unrel { color: #8872b0; }
-.slide-title {
-  font-family: var(--fd); font-size: clamp(2.2rem, 4vw, 3.4rem);
-  font-weight: 300; line-height: 1; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.5px;
-}
-.slide-role { font-size: 0.75rem; color: var(--light); margin-bottom: 18px; font-weight: 400; }
-.slide-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.8; margin-bottom: 22px; }
-.slide-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
-.stag {
-  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.5px; padding: 3px 10px;
-  background: rgba(26,122,160,0.07); color: var(--accent);
-  border: 1px solid rgba(26,122,160,0.15);
-}
-
-/* EXPANDED CAROUSEL BUTTONS */
-.slide-link {
-  font-size: 0.68rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--ink); display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 22px; border: 1px solid var(--ink);
-  transition: all 0.22s; align-self: flex-start; background: transparent;
-}
-.slide-link svg { width: 12px; height: 12px; transition: transform 0.2s; }
-.slide-link:hover { background: var(--ink); color: #fff; }
-.slide-link:hover svg { transform: translateX(3px); }
-.slide-link-off { color: var(--xlight); pointer-events: none; border-color: var(--xlight); }
-
-/* CAROUSEL CONTROLS */
-.car-controls {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 28px 40px 0; max-width: 1040px; margin: 0 auto 88px;
-  position: relative; z-index: 1;
-}
-.car-btn {
-  width: 42px; height: 42px; background: var(--surface); border: 1px solid var(--border2);
-  backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: all 0.2s; color: var(--mid);
-}
-.car-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-.car-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.car-dots { display: flex; gap: 10px; }
-.cdot { width: 5px; height: 5px; border-radius: 50%; background: var(--xlight); cursor: pointer; transition: background 0.2s, transform 0.2s; }
-.cdot.on { background: var(--ink); transform: scale(1.4); }
-
-/* JAM GRID */
-.jam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border2); }
-.jam-card { background: var(--bg); padding: 36px 40px; transition: background 0.2s; }
-.jam-card:hover { background: rgba(255,255,255,0.6); }
-.jam-thumb { width: 100%; aspect-ratio: 16/7; overflow: hidden; margin-bottom: 22px; position: relative; }
-.jam-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
-.jam-card:hover .jam-thumb img { transform: scale(1.04); }
-.jam-thumb::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to bottom, transparent 45%, rgba(238,245,249,0.55) 100%);
-}
-.jam-sub  { font-size: 0.65rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: block; }
-.jam-name { font-family: var(--fd); font-size: 1.5rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
-.jam-desc { font-size: 0.83rem; color: var(--mid); margin-bottom: 18px; line-height: 1.7; }
-.jam-link {
-  font-size: 0.66rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--mid); display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 18px; border: 1px solid var(--border2);
-  transition: all 0.2s; margin-top: 4px; background: transparent;
-}
-.jam-card:hover .jam-link { color: var(--ink); border-color: var(--ink); }
-
-/* QUALIFICATIONS */
-.quals-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border2); }
-.q-panel { background: var(--bg); padding: 36px 38px; }
-.q-top { font-size: 0.65rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: block; }
-.q-hed { font-family: var(--fd); font-size: 1.35rem; font-weight: 400; color: var(--ink); margin-bottom: 5px; }
-.q-meta { font-size: 0.72rem; color: var(--light); margin-bottom: 14px; }
-.q-body { font-size: 0.84rem; color: var(--mid); line-height: 1.75; }
-.role-list { display: flex; flex-direction: column; gap: 14px; }
-.role-name { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-.role-ctx  { font-size: 0.75rem; color: var(--light); }
-.skills-wrap { grid-column: 1 / -1; background: var(--bg); }
-.bio-wrap { grid-column: 1 / -1; background: var(--bg); }
-.bio-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 4px; }
-.bio-cols p { font-size: 0.88rem; color: var(--mid); line-height: 1.85; }
-.bio-cols strong { color: var(--ink); font-weight: 600; }
-
-/* SKILLS REDESIGN */
-.skills-sub-label {
-  font-size: 0.6rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--light); display: block; margin-bottom: 14px;
-}
-
-/* Hard skills: logo cards */
-.hard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 10px; margin-bottom: 32px;
-}
-.hsk {
-  background: rgba(255,255,255,0.65); border: 1px solid rgba(0,0,0,0.05);
-  padding: 18px 10px 14px;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  transition: transform 0.18s, box-shadow 0.18s; cursor: default;
-}
-.hsk:hover { transform: translateY(-2px); box-shadow: 0 4px 18px rgba(15,40,65,0.1); }
-.hsk img { width: 34px; height: 34px; object-fit: contain; display: block; }
-.hsk-name {
-  font-size: 0.55rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase;
-  color: var(--mid); text-align: center; line-height: 1.3;
-}
-
-/* Soft skills: pill tags */
-.soft-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-.ssk {
-  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3px; padding: 5px 13px;
-  background: rgba(255,255,255,0.6); color: var(--mid); border: 1px solid var(--border2);
-  cursor: default; transition: all 0.15s;
-}
-.ssk:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-/* LINKS */
-.links-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--border2); }
-.lc { background: var(--bg); padding: 30px 32px; display: block; transition: background 0.2s; }
-.lc:hover { background: rgba(255,255,255,0.6); }
-.lc-platform { font-size: 0.62rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px; }
-.lc-name { font-family: var(--fd); font-size: 1.15rem; font-weight: 400; color: var(--ink); display: block; margin-bottom: 4px; }
-.lc-handle { font-size: 0.75rem; color: var(--light); transition: color 0.2s; display: block; }
-.lc:hover .lc-handle { color: var(--accent); }
-
-/* DIVIDER / FOOTER */
-.rule { height: 1px; background: var(--border2); position: relative; z-index: 1; }
-footer {
-  padding: 40px; position: relative; z-index: 1;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.foot-name { font-family: var(--fd); font-size: 1rem; font-weight: 300; color: var(--mid); }
-.foot-copy { font-size: 0.65rem; letter-spacing: 1px; color: var(--xlight); }
-
-/* RESPONSIVE */
-@media (max-width: 800px) {
-  .nav-links { display: none; }
-  .hero-name { font-size: 4.5rem; }
-  .wrap, .hero-inner, .section-head, .car-controls { padding-left: 24px; padding-right: 24px; }
-  .wt-content-zone { padding: 48px 24px; }
-  .wt-inner { max-width: 100%; }
-  .wt-title { font-size: 3rem; }
-  .wt-fog {
-    background: linear-gradient(180deg,
-      rgba(6,13,22,0.88) 0%,
-      rgba(6,13,22,0.70) 100%
-    );
-  }
-  .slide-inner { grid-template-columns: 1fr; grid-template-rows: 240px 1fr; padding: 0; }
-  .slide-content { border-left: 1px solid var(--border); border-top: none; padding: 36px 28px; }
-  .quals-grid { grid-template-columns: 1fr; }
-  .quals-grid .skills-wrap, .quals-grid .bio-wrap { grid-column: 1; }
-  .bio-cols { grid-template-columns: 1fr; gap: 16px; }
-  .jam-grid, .links-list { grid-template-columns: 1fr; }
-  .hard-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
-  footer { padding: 32px 24px; }
-}
-
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="nav">
-  <div class="nav-logo">Lunavia</div>
-  <div class="nav-links">
-    <a class="nav-link" href="#featured">Featured</a>
-    <a class="nav-link" href="#projects">Work</a>
-    <a class="nav-link" href="#qualifications">Experience</a>
-    <a class="nav-link" href="#links">Contact</a>
-  </div>
-</nav>
+<canvas id="tar" aria-hidden="true"></canvas>
+<canvas id="psp" aria-hidden="true"></canvas>
+<div class="psp-band" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <span class="hero-over reveal">Game Developer · Director · Artist</span>
-    <h1 class="hero-name reveal"><em>Josephine .B</em><span class="hero-realname">Lunavia</span></h1>
-    <p class="hero-sub reveal">
-      I make games. Founder and Lead Developer of Team INNERMINDS, solo developer, and final-year Games Development student in the UK. From turn-based RPGs to multiplayer networking, building across genres and platforms.
-    </p>
-    <div class="hero-actions reveal">
-      <a href="#featured" class="btn-primary">View My Work</a>
-      <a href="https://store.steampowered.com/publisher/lunavia" target="_blank" class="btn-ghost">Steam Studio</a>
+<header class="bar">
+  <a class="mark" href="#top">LUNAVIA<span>.dev</span></a>
+  <p class="now" aria-live="polite"><span class="now-dot"></span><span id="now-label">HOME MENU</span></p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#jams">Jams</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Game developer · Director · Pixel artist</p>
+      <h1 class="name">
+        <span class="name-main">Josephine&nbsp;.B</span>
+        <span class="name-alias">aka <em>Lunavia</em></span>
+      </h1>
+      <p class="lede">Founder and lead developer of Team&nbsp;INNERMINDS, solo developer, and a pixel artist for eight years. UK based, BSc Games Development, graduating 2027.</p>
     </div>
-    <div class="hero-scroll-hint reveal">Scroll to explore</div>
-  </div>
-</section>
+    <pre class="ascii-art hero-stars" aria-hidden="true">     ✦            .
+ .          *            ✧
+        .         ✦   .
+   ✧         .            *
+         *         .   ✦</pre>
+    <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
+  </section>
 
-<!-- WITHIN TIME FEATURED -->
-<section id="featured">
-  <div class="wt-scene" style="background-image: url('timeforanewera.png')">
-    <div class="wt-fog"></div>
-    <div class="wt-content-zone">
-      <div class="wt-inner reveal">
-        <div class="wt-eyebrow">
-          <span class="wt-pill">Flagship Project</span>
-          <span class="wt-pill wt-pill-dev">In Development</span>
+  <!-- WORK -->
+  <section id="work" class="work">
+    <div class="psp-slot" aria-hidden="true"></div>
+
+    <div class="chapters">
+      <article class="chapter" id="within-time"
+        data-title="WITHIN TIME" data-status="9,000+ WISHLISTS"
+        data-shots="media/wt-trailer.mp4,media/wt-menu.jpg,media/wt-battle.jpg,media/wt-dialogue.jpg,media/wt-rain.jpg,media/wt-train.jpg,media/wt-cliff.jpg,media/wt-date.jpg">
+        <p class="umd">UMD 01 · Flagship</p>
+        <h3>Within Time</h3>
+        <p class="tagline">Fate changes for no one.</p>
+        <ul class="laurels" aria-label="Recognition">
+          <li class="laurel-hi"><span>Nominated</span>Best Narrative · GDLX26</li>
+          <li><span>Featured</span>GDLX26</li>
+          <li><span>Featured</span>Guildford Games</li>
+        </ul>
+        <div class="stats">
+          <p><strong>9,000+</strong><span>Steam wishlists since the store page went live</span></p>
+          <p><strong>8</strong><span>core members in Team INNERMINDS</span></p>
+          <p><strong>13</strong><span>playable characters</span></p>
         </div>
-        <h2 class="wt-title">Within<br>Time</h2>
-        <span class="wt-studio">Team INNERMINDS</span>
-        <p class="wt-desc">A massive turn-based RPG with 13 playable characters, built in Godot. As Founder and Lead Developer, directing all aspects of the proprietary STANCE combat system, narrative, art direction, and music across a sprawling, character-driven world.</p>
-        <div class="wt-ctas">
-          <a href="https://withintime.co.uk" target="_blank" class="wt-btn wt-btn-primary">Visit Website</a>
-          <a href="https://store.steampowered.com/app/2302230/Within_Time" target="_blank" class="wt-btn wt-btn-ghost">Wishlist on Steam</a>
+        <dl class="spec">
+          <div><dt>Role</dt><dd>Founder, lead developer, lead artist</dd></div>
+          <div><dt>Status</dt><dd>Act One: King of Hearts · December 2026</dd></div>
+          <div class="spec-wide"><dt>Tech stack</dt><dd>Godot 4 · Git version control · Jira for project management</dd></div>
+          <div class="spec-wide"><dt>Studio</dt><dd>Team INNERMINDS, which I founded: eight core members, plus outsourced work with a wide network of industry voice actors</dd></div>
+        </dl>
+        <p class="blurb">My flagship. A turn-based RPG about time, fate and thirteen playable characters caught in both. I direct the whole thing: the proprietary STANCE combat system, the day and weather cycle, the narrative and the pixel art.</p>
+        <ul class="shots" aria-label="Within Time trailer and stills">
+          <li><a class="shot shot-video" href="media/wt-trailer.mp4"><img src="media/wt-trailer-poster.jpg" alt="Within Time trailer" loading="lazy"></a></li>
+          <li><a class="shot" href="media/wt-menu.jpg" data-i="0"><img src="media/wt-menu.jpg" alt="Within Time Act One title menu over a moonlit sea" loading="lazy"></a></li>
+          <li><a class="shot" href="media/wt-battle.jpg" data-i="1"><img src="media/wt-battle.jpg" alt="Battle intro card reading Make your move" loading="lazy"></a></li>
+          <li><a class="shot" href="media/wt-dialogue.jpg" data-i="2"><img src="media/wt-dialogue.jpg" alt="Estella speaking in a forest dialogue scene" loading="lazy"></a></li>
+          <li><a class="shot" href="media/wt-rain.jpg" data-i="3"><img src="media/wt-rain.jpg" alt="Forest clearing during rain" loading="lazy"></a></li>
+          <li><a class="shot" href="media/wt-train.jpg" data-i="4"><img src="media/wt-train.jpg" alt="Opening train carriage scene" loading="lazy"></a></li>
+        </ul>
+        <div class="links">
+          <a class="btn btn-solid" href="https://withintime.co.uk" target="_blank" rel="noopener">withintime.co.uk</a>
+          <a class="btn btn-ghost" href="https://store.steampowered.com/app/2302230/Within_Time" target="_blank" rel="noopener">Wishlist on Steam</a>
         </div>
-        <div class="wt-tags">
-          <span class="stag-dim">TBRPG</span>
-          <span class="stag-dim">Godot Engine</span>
-          <span class="stag-dim">STANCE System</span>
-          <span class="stag-dim">13 Characters</span>
-          <span class="stag-dim">Team Lead</span>
-          <span class="stag-dim">Art Director</span>
+      </article>
+
+      <article class="chapter" id="ovrload"
+        data-title="OVRLOAD" data-status="1,000+ DOWNLOADS · v2.8.3"
+        data-shots="media/ovr-trailer.mp4,media/ovr-menu-logo.jpg,media/ovr-wave.jpg,media/ovr-overdrive.jpg,media/ovr-squad.jpg,media/ovr-gunsmith.jpg,media/ovr-menu.jpg">
+        <p class="umd">UMD 02 · Multiplayer</p>
+        <h3>OVRLOAD</h3>
+        <p class="tagline">Face the speed.</p>
+        <div class="stats">
+          <p><strong>1,000</strong><span>itch.io downloads in its first month</span></p>
         </div>
-      </div>
+        <dl class="spec">
+          <div><dt>Role</dt><dd>Solo developer</dd></div>
+          <div><dt>Engine</dt><dd>Godot 4</dd></div>
+          <div><dt>Netcode</dt><dd>Peer to peer, custom lobby server</dd></div>
+          <div><dt>Status</dt><dd>Playable on itch.io</dd></div>
+        </dl>
+        <p class="blurb">A wave-survival arena shooter. Solo runs, four-player co-op, seeded daily and weekly challenges, classes, a locker and a career. I wrote the peer-to-peer co-op and the little matchmaking server that hands out four-letter lobby codes.</p>
+        <ul class="shots" aria-label="OVRLOAD trailer and stills">
+          <li><a class="shot shot-video" href="media/ovr-trailer.mp4"><img src="media/ovr-trailer-poster.jpg" alt="OVRLOAD trailer" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ovr-menu-logo.jpg"><img src="media/ovr-menu-logo.jpg" alt="OVRLOAD title menu on a neon rooftop with the leaderboard" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ovr-wave.jpg"><img src="media/ovr-wave.jpg" alt="Wave 22 at night above a neon city skyline" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ovr-overdrive.jpg"><img src="media/ovr-overdrive.jpg" alt="Sliding down a rooftop lane at 53 mph mid-wave" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ovr-squad.jpg"><img src="media/ovr-squad.jpg" alt="Squad Up co-op lobby with four player slots and a lobby code" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ovr-gunsmith.jpg"><img src="media/ovr-gunsmith.jpg" alt="Gunsmith bench modding an AK rifle" loading="lazy"></a></li>
+        </ul>
+        <div class="links">
+          <a class="btn btn-solid" href="https://lunavia.itch.io/ovrload" target="_blank" rel="noopener">Play on itch.io</a>
+        </div>
+      </article>
+
+      <article class="chapter" id="bckspce"
+        data-title="BCKSPCE" data-status="OUT NOW · 2,000+ SOLD"
+        data-shots="media/bck-trailer.mp4,media/bck-steam1.jpg,media/bck-steam3.jpg,media/bck-steam4.jpg,media/bck-steam2.jpg,media/bck-steam5.jpg,media/bck-steam6.jpg">
+        <p class="umd">UMD 03 · Released</p>
+        <h3>BCKSPCE</h3>
+        <p class="tagline">For a message unsent.</p>
+        <div class="stats">
+          <p><strong>2,000</strong><span>copies sold in its first month</span></p>
+        </div>
+        <dl class="spec">
+          <div><dt>Role</dt><dd>Solo developer</dd></div>
+          <div><dt>Engine</dt><dd>Godot 4</dd></div>
+          <div><dt>Genre</dt><dd>Psychological thriller</dd></div>
+          <div><dt>Released</dt><dd>27 May 2026 · Steam</dd></div>
+        </dl>
+        <p class="blurb">A narrative thriller told entirely through a retro desktop. An unknown friend request arrives, and your friendship with Stella, your digital sanctuary, starts to come apart as the truth comes out.</p>
+        <ul class="shots" aria-label="BCKSPCE trailer and stills">
+          <li><a class="shot shot-video" href="media/bck-trailer.mp4"><img src="media/bck-trailer-poster.jpg" alt="BCKSPCE trailer" loading="lazy"></a></li>
+          <li><a class="shot" href="media/bck-steam1.jpg"><img src="media/bck-steam1.jpg" alt="Stella's chat window on the retro desktop" loading="lazy"></a></li>
+          <li><a class="shot" href="media/bck-steam3.jpg"><img src="media/bck-steam3.jpg" alt="Chat and file explorer on an orange desktop" loading="lazy"></a></li>
+          <li><a class="shot" href="media/bck-steam4.jpg"><img src="media/bck-steam4.jpg" alt="A dark desktop with notes and a chat from an unknown user" loading="lazy"></a></li>
+          <li><a class="shot" href="media/bck-steam5.jpg"><img src="media/bck-steam5.jpg" alt="A low-poly landscape under a starry sky" loading="lazy"></a></li>
+          <li><a class="shot" href="media/bck-steam6.jpg"><img src="media/bck-steam6.jpg" alt="A dialogue box in a pastel 3D room" loading="lazy"></a></li>
+        </ul>
+        <div class="links">
+          <a class="btn btn-solid" href="https://store.steampowered.com/app/4650350/BCKSPCE/" target="_blank" rel="noopener">View on Steam</a>
+        </div>
+      </article>
+
+      <article class="chapter" id="one-final-winter"
+        data-title="ONE FINAL WINTER" data-status="IN DEVELOPMENT"
+        data-shots="media/ofw-trailer.mp4,media/ofw-cam1.jpg,media/ofw-cam2.jpg,media/ofw-church.jpg,COMINGSOON.png">
+        <p class="umd">UMD 04 · Sequel</p>
+        <h3>One Final Winter</h3>
+        <p class="tagline">For a message once sent.</p>
+        <dl class="spec">
+          <div><dt>Role</dt><dd>Solo developer</dd></div>
+          <div><dt>Engine</dt><dd>Godot 4</dd></div>
+          <div><dt>Genre</dt><dd>OS-only psychological horror</dd></div>
+          <div><dt>Status</dt><dd>In development</dd></div>
+        </dl>
+        <p class="blurb">The sequel to BCKSPCE. Stella spends ten days in her room and every one of them happens on her computer, while something from the first game comes back wearing your PC's name. A love story and a horror game, with a trans narrative at its core.</p>
+        <ul class="shots" aria-label="One Final Winter trailer and stills">
+          <li><a class="shot shot-video" href="media/ofw-trailer.mp4"><img src="media/ofw-trailer-poster.jpg" alt="One Final Winter trailer" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ofw-cam1.jpg" data-i="0"><img src="media/ofw-cam1.jpg" alt="Night-vision security camera footage of a bed" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ofw-cam2.jpg" data-i="1"><img src="media/ofw-cam2.jpg" alt="Night-vision camera view of a cluttered bedroom" loading="lazy"></a></li>
+          <li><a class="shot" href="media/ofw-church.jpg" data-i="2"><img src="media/ofw-church.jpg" alt="Dim church interior with a red stained-glass window" loading="lazy"></a></li>
+          <li><a class="shot" href="COMINGSOON.png" data-i="3"><img src="COMINGSOON.png" alt="One Final Winter title over a night sky" loading="lazy"></a></li>
+        </ul>
+        <div class="links">
+          <span class="btn btn-off" aria-disabled="true">Announcement soon</span>
+        </div>
+      </article>
+
+      <article class="chapter" id="2anend"
+        data-title="2ANEND" data-status="TEAM PROJECT · UNITY 6"
+        data-shots="media/2an-gameplay.mp4,media/2an-title.jpg,media/2an-city.jpg,media/2an-boss.png">
+        <p class="umd">UMD 05 · Team</p>
+        <h3>2ANEND</h3>
+        <p class="tagline">Start a band. Win the city one song at a time.</p>
+        <dl class="spec">
+          <div><dt>Role</dt><dd>Co-developer, tools and systems</dd></div>
+          <div><dt>Engine</dt><dd>Unity 6 · Wwise</dd></div>
+          <div><dt>Genre</dt><dd>Rhythm RPG</dd></div>
+          <div><dt>Status</dt><dd>In development</dd></div>
+        </dl>
+        <p class="blurb">A rhythm RPG where you lead a four-piece band through a city of rival musicians and fight on a six-lane note highway. I built the in-editor studios the team works in, the Wwise integration and a consent-gated playtest telemetry package.</p>
+        <div class="sprites" aria-hidden="true">
+          <span class="sprite sprite-cheri"></span>
+          <span class="sprite sprite-manny"></span>
+        </div>
+        <ul class="shots" aria-label="2ANEND gameplay and art">
+          <li><a class="shot shot-video" href="media/2an-gameplay.mp4"><img src="media/2an-gameplay-poster.jpg" alt="2ANEND gameplay" loading="lazy"></a></li>
+          <li><a class="shot" href="media/2an-title.jpg"><img src="media/2an-title.jpg" alt="Title screen concept art: the painted city across the water with the 2ANEND logo" loading="lazy"></a></li>
+          <li><a class="shot" href="media/2an-city.jpg"><img src="media/2an-city.jpg" alt="Painted skyline of the 2ANEND city" loading="lazy"></a></li>
+          <li><a class="shot shot-contain" href="media/2an-boss.png" data-i="2"><img src="media/2an-boss.png" alt="Character art of a boss musician" loading="lazy"></a></li>
+        </ul>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROJECTS CAROUSEL -->
-<section id="projects" style="padding-bottom:0;">
-  <div class="section-head reveal">
-    <span class="label">Selected Work</span>
-    <h2 class="heading">Projects</h2>
-  </div>
-
-  <div class="carousel-outer">
-    <div class="carousel-viewport">
-      <div class="carousel-track" id="car-track">
-
-        <!-- 01 BCKSPCE -->
-        <div class="slide">
-          <div class="slide-inner">
-            <div class="slide-media">
-              <img src="bckspce-cover.png" alt="BCKSPCE" loading="lazy"
-                onerror="this.parentElement.className+=' fill-bckspce';this.style.display='none'">
-            </div>
-            <div class="slide-content">
-              <span class="slide-n">01 / 03</span>
-              <span class="slide-status status-done">Completed and Released</span>
-              <h3 class="slide-title">BCKSPCE</h3>
-              <div class="slide-role">Solo Developer, Psychological Thriller Visual Novel</div>
-              <p class="slide-desc">A psychological thriller told through a retro desktop interface. An unknown friend request arrives, your digital life begins to unravel. Solo development from concept to release on Steam.</p>
-              <div class="slide-tags">
-                <span class="stag">Visual Novel</span>
-                <span class="stag">Thriller</span>
-                <span class="stag">LGBTQ+</span>
-                <span class="stag">Solo Dev</span>
-                <span class="stag">Godot</span>
-              </div>
-              <a href="https://store.steampowered.com/app/4650350/BCKSPCE/" target="_blank" class="slide-link">
-                View on Steam
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 02 OVRLOAD -->
-        <div class="slide">
-          <div class="slide-inner">
-            <div class="slide-media">
-              <img src="ovrload-cover.webp" alt="OVRLOAD" loading="lazy"
-                onerror="this.parentElement.className+=' fill-ovrload';this.style.display='none'">
-            </div>
-            <div class="slide-content">
-              <span class="slide-n">02 / 03</span>
-              <span class="slide-status status-unrel">Unreleased</span>
-              <h3 class="slide-title">OVRLOAD</h3>
-              <div class="slide-role">Developer, Multiplayer Arena Shooter</div>
-              <p class="slide-desc">A competitive wave-survival arena shooter built with Steamworks P2P multiplayer networking. Features co-op play for up to 4 players, global leaderboards, and daily and weekly challenges.</p>
-              <div class="slide-tags">
-                <span class="stag">Arena Shooter</span>
-                <span class="stag">Multiplayer</span>
-                <span class="stag">Steamworks</span>
-                <span class="stag">Wave Survival</span>
-                <span class="stag">Co-op</span>
-              </div>
-              <a href="https://lunavia.itch.io/ovrload" target="_blank" class="slide-link">
-                Play on itch.io
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03 One Final Winter -->
-        <div class="slide">
-          <div class="slide-inner">
-            <div class="slide-media">
-              <img src="COMINGSOON.png" alt="One Final Winter" loading="lazy"
-                onerror="this.parentElement.className+=' fill-ofw';this.style.display='none'">
-            </div>
-            <div class="slide-content">
-              <span class="slide-n">03 / 03</span>
-              <span class="slide-status status-dev">In Development</span>
-              <h3 class="slide-title">One Final<br>Winter</h3>
-              <div class="slide-role">Solo Developer, Sequel to BCKSPCE</div>
-              <p class="slide-desc">The follow-up to BCKSPCE. Returning to the retro desktop thriller format, One Final Winter goes deeper, colder, and darker than its predecessor. Details coming soon.</p>
-              <div class="slide-tags">
-                <span class="stag">Visual Novel</span>
-                <span class="stag">Thriller</span>
-                <span class="stag">Sequel</span>
-                <span class="stag">Solo Dev</span>
-                <span class="stag">Godot</span>
-              </div>
-              <span class="slide-link slide-link-off">Announcement TBA</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="car-controls reveal">
-      <button class="car-btn" id="prev" aria-label="Previous project">
-        <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
-      </button>
-      <div class="car-dots" id="dots">
-        <div class="cdot on" data-i="0"></div>
-        <div class="cdot" data-i="1"></div>
-        <div class="cdot" data-i="2"></div>
-      </div>
-      <button class="car-btn" id="next" aria-label="Next project">
-        <svg viewBox="0 0 24 24"><polyline points="9,18 15,12 9,6"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- JAM WORK -->
-<div id="jams" style="position:relative;z-index:1;">
-  <div style="max-width:1040px;margin:0 auto;padding:0 40px 18px;position:relative;z-index:1;">
-    <span class="label reveal">Game Jams</span>
-  </div>
-  <div class="jam-grid reveal" style="max-width:1040px;margin:0 auto;padding:0 40px;">
-    <div class="jam-card">
-      <div class="jam-thumb"><img src="coverart2.png" alt="Protocol: Shutdown" loading="lazy"></div>
-      <span class="jam-sub">Brackey's Game Jam 2024</span>
-      <div class="jam-name">Protocol: Shutdown</div>
-      <p class="jam-desc">Cyberpunk twin-stick shooter built in Unity over 7 days. Co-developed from concept to published release.</p>
-      <a href="https://bradleycurtis.itch.io/protocolshutdown" target="_blank" class="jam-link">Play on itch.io <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    </div>
-    <div class="jam-card">
-      <div class="jam-thumb"><img src="cwimg.png" alt="Colourways" loading="lazy"></div>
-      <span class="jam-sub">UCA Technical Art Jam 2024</span>
-      <div class="jam-name">Colourways</div>
-      <p class="jam-desc">3D puzzle platformer exhibited at Guildford Games Festival 2026. Co-developed submission showcasing technical art direction.</p>
-      <a href="https://harry-dillamore.itch.io/colorways" target="_blank" class="jam-link">Play on itch.io <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    </div>
-  </div>
-</div>
-
-<div class="rule" style="margin:72px 0 0;"></div>
-
-<!-- QUALIFICATIONS -->
-<section id="qualifications">
-  <div class="wrap">
-    <div class="reveal" style="margin-bottom:44px;">
-      <span class="label">Qualifications</span>
-      <h2 class="heading">Education and Experience</h2>
-    </div>
-    <div class="quals-grid">
-
-      <div class="q-panel reveal">
-        <span class="q-top">Education</span>
-        <div class="q-hed">BSc Games Development</div>
-        <div class="q-meta">Final Year, Graduating 2027</div>
-        <p class="q-body">Specialising in game engineering, narrative systems, and production leadership. Standout project exhibited at Guildford Games Festival 2026.</p>
-      </div>
-
-      <div class="q-panel reveal">
-        <span class="q-top">Studio Roles</span>
-        <div class="role-list">
-          <div>
-            <div class="role-name">Founder and Lead Developer</div>
-            <div class="role-ctx">Team INNERMINDS, Within Time, ongoing</div>
-          </div>
-          <div>
-            <div class="role-name">Solo Developer</div>
-            <div class="role-ctx">BCKSPCE, Steam, 2024, shipped</div>
-          </div>
-          <div>
-            <div class="role-name">Solo Developer</div>
-            <div class="role-ctx">One Final Winter, in development</div>
-          </div>
-          <div>
-            <div class="role-name">Developer</div>
-            <div class="role-ctx">OVRLOAD, multiplayer arena shooter, Steamworks networking</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="q-panel reveal">
-        <span class="q-top">Game Jams</span>
-        <div class="role-list">
-          <div>
-            <div class="role-name">Co-Developer</div>
-            <div class="role-ctx">Brackey's Jam 2024, Protocol: Shutdown</div>
-          </div>
-          <div>
-            <div class="role-name">Co-Developer</div>
-            <div class="role-ctx">UCA Tech Art Jam 2024, Colourways</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SKILLS -->
-      <div class="q-panel skills-wrap reveal">
-        <span class="q-top">Skills</span>
-
-        <div class="hard-grid">
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/godotengine/478CBF" alt="Godot" onerror="this.style.display='none'">
-            <span class="hsk-name">Godot Engine</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/unity/1F2D3D" alt="Unity" onerror="this.style.display='none'">
-            <span class="hsk-name">Unity</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/unrealengine/1F2D3D" alt="Unreal" onerror="this.style.display='none'">
-            <span class="hsk-name">Unreal Engine</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/aseprite/7D929E" alt="Aseprite" onerror="this.style.display='none'">
-            <span class="hsk-name">Aseprite</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/flstudio/FF6400" alt="FL Studio"
-              onerror="this.src='https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/flstudio.svg';this.onerror=null">
-            <span class="hsk-name">FL Studio</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/steam/4a6a82" alt="Steamworks" onerror="this.style.display='none'">
-            <span class="hsk-name">Steamworks</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="C#" onerror="this.style.display='none'">
-            <span class="hsk-name">C#</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/git/F05032" alt="Git" onerror="this.style.display='none'">
-            <span class="hsk-name">Git</span>
-          </div>
-          <div class="hsk">
-            <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5" onerror="this.style.display='none'">
-            <span class="hsk-name">HTML5</span>
-          </div>
-        </div>
-
-        <div class="soft-grid">
-          <span class="ssk">Project Management</span>
-          <span class="ssk">Team Leadership</span>
-          <span class="ssk">Systems Design</span>
-          <span class="ssk">Multiplayer Networking</span>
-          <span class="ssk">Art Direction</span>
-          <span class="ssk">Narrative Design</span>
-          <span class="ssk">UI / UX Design</span>
-          <span class="ssk">Pixel Art</span>
-          <span class="ssk">Music Composition</span>
-          <span class="ssk">Digital Painting</span>
-          <span class="ssk">Game Design</span>
-          <span class="ssk">Agile Production</span>
-        </div>
-      </div>
-
-      <!-- BACKGROUND -->
-      <div class="q-panel bio-wrap reveal">
-        <span class="q-top">Background</span>
-        <div class="bio-cols">
-          <p>
-            Self-taught since the age of 14, when early experimentation with <strong>RPG Maker</strong> and <strong>JavaScript</strong> laid the groundwork for a serious interest in game development. What followed was years of self-directed learning across engines and languages, developing fluency in <strong>C#</strong> through Unity and <strong>GameMaker Language</strong> through Game Maker Studio, building that knowledge through shipped projects rather than formal instruction.
-          </p>
-          <p>
-            <strong>Unreal Engine</strong> has been part of the toolkit for three years, most notably as the foundation for Colourways. In 2024, <strong>Godot</strong> became the engine of choice for all primary development. More recently, the skillset has expanded into <strong>Steamworks P2P multiplayer networking</strong> through OVRLOAD. That same self-directed sensibility extends to visual work: <strong>eight years as a pixel artist</strong>, serving as lead artist on Within Time, have made art direction and asset production as native to the process as writing code.
-          </p>
-        </div>
-      </div>
-
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee">
+      <span>Within Time</span><i></i><span>OVRLOAD</span><i></i><span>BCKSPCE</span><i></i><span>One Final Winter</span><i></i><span>2ANEND</span><i></i>
+      <span>Within Time</span><i></i><span>OVRLOAD</span><i></i><span>BCKSPCE</span><i></i><span>One Final Winter</span><i></i><span>2ANEND</span><i></i>
     </div>
   </div>
-</section>
 
-<div class="rule"></div>
-
-<!-- LINKS -->
-<section id="links">
-  <div class="wrap">
-    <div class="reveal" style="margin-bottom:36px;">
-      <span class="label">Contact and Links</span>
-      <h2 class="heading">Find Me</h2>
-    </div>
-    <div class="links-list reveal">
-      <a href="mailto:lunaviadev@gmail.com" class="lc">
-        <span class="lc-platform">Email</span>
-        <span class="lc-name">Get in Touch</span>
-        <span class="lc-handle">lunaviadev@gmail.com</span>
-      </a>
-      <a href="https://x.com/withintimegame" target="_blank" class="lc">
-        <span class="lc-platform">Twitter / X</span>
-        <span class="lc-name">@Lunavia</span>
-        <span class="lc-handle">Updates and announcements</span>
-      </a>
-      <div class="lc" onclick="copyDiscord()" style="cursor:pointer;" role="button" tabindex="0">
-        <span class="lc-platform">Discord</span>
-        <span class="lc-name">lunavia.gd</span>
-        <span class="lc-handle" id="disc-txt">Click to copy</span>
+  <!-- JAMS -->
+  <section id="jams" class="jams">
+    <div class="wrap">
+      <div class="ascii-rule" aria-hidden="true"></div>
+      <header class="section-head">
+        <p class="eyebrow">Side quests</p>
+        <h2>Game jams</h2>
+      </header>
+      <div class="jam-list">
+        <article class="jam">
+          <a class="jam-img" href="https://bradleycurtis.itch.io/protocolshutdown" target="_blank" rel="noopener" tabindex="-1"><img src="coverart2.png" alt="Protocol: Shutdown cover art" loading="lazy"></a>
+          <div class="jam-body">
+            <p class="umd">Brackeys Game Jam 2024 · Unity · 7 days</p>
+            <h3>Protocol: Shutdown</h3>
+            <ul class="laurels" aria-label="Result">
+              <li class="laurel-hi"><span>Top 3%</span>Visuals</li>
+              <li><span>Rank</span>#131 · score 4.308</li>
+            </ul>
+            <p>A cyberpunk twin-stick shooter built in a week. I was the pixel artist, and the visuals ranked in the top 3% of entries.</p>
+            <a class="btn btn-ghost" href="https://bradleycurtis.itch.io/protocolshutdown" target="_blank" rel="noopener">Play on itch.io</a>
+          </div>
+        </article>
+        <article class="jam">
+          <a class="jam-img" href="https://harry-dillamore.itch.io/colorways" target="_blank" rel="noopener" tabindex="-1"><img src="cwimg.png" alt="Colourways screenshot" loading="lazy"></a>
+          <div class="jam-body">
+            <p class="umd">UCA Technical Art Jam 2024</p>
+            <h3>Colourways</h3>
+            <ul class="laurels" aria-label="Recognition">
+              <li class="laurel-hi"><span>Exhibited</span>Guildford Games Festival</li>
+            </ul>
+            <p>A 3D puzzle platformer, co-developed for the jam and later shown at Guildford Games Festival 2026.</p>
+            <a class="btn btn-ghost" href="https://harry-dillamore.itch.io/colorways" target="_blank" rel="noopener">Play on itch.io</a>
+          </div>
+        </article>
       </div>
-      <a href="https://store.steampowered.com/publisher/lunavia" target="_blank" class="lc">
-        <span class="lc-platform">Steam</span>
-        <span class="lc-name">Lunavia</span>
-        <span class="lc-handle">Publisher page</span>
-      </a>
-      <a href="https://lunavia.itch.io" target="_blank" class="lc">
-        <span class="lc-platform">Itch.io</span>
-        <span class="lc-name">lunavia</span>
-        <span class="lc-handle">Game jam releases</span>
-      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="paper">
+    <svg class="drips" viewBox="0 0 1600 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <filter id="goo" x="-10%" y="-10%" width="120%" height="160%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+        </filter>
+      </defs>
+      <g filter="url(#goo)" fill="#050505">
+        <rect x="-20" y="-20" width="1640" height="58"/>
+        <rect x="90" y="20" width="26" height="70" rx="13"/>
+        <rect x="310" y="20" width="18" height="44" rx="9"/>
+        <rect x="520" y="20" width="34" height="96" rx="17"/>
+        <rect x="760" y="20" width="20" height="54" rx="10"/>
+        <rect x="980" y="20" width="30" height="82" rx="15"/>
+        <rect x="1190" y="20" width="16" height="40" rx="8"/>
+        <rect x="1400" y="20" width="28" height="74" rx="14"/>
+        <circle class="drop" cx="103" cy="80" r="11" style="--t:5.2s;--d:0s"/>
+        <circle class="drop" cx="537" cy="104" r="14" style="--t:6.4s;--d:1.1s"/>
+        <circle class="drop" cx="995" cy="92" r="12" style="--t:5.8s;--d:2.3s"/>
+        <circle class="drop" cx="1414" cy="84" r="11" style="--t:7s;--d:.6s"/>
+        <circle class="drop" cx="770" cy="60" r="8" style="--t:6s;--d:3.2s"/>
+      </g>
+    </svg>
+
+    <div class="wrap about">
+      <div class="about-story">
+        <p class="eyebrow">Background</p>
+        <h2>Self-taught since fourteen.</h2>
+        <p>It started with <strong>RPG Maker</strong> and a lot of <strong>JavaScript</strong> I didn't understand yet. Then came <strong>Unity</strong> and <strong>C#</strong>, <strong>GameMaker</strong> and GML, all learned by shipping things rather than by being taught. <strong>Unreal</strong> has been in the toolkit for three years.</p>
+        <p>Since 2024 <strong>Godot</strong> has been home: Within Time, BCKSPCE, One Final Winter and OVRLOAD are all built on it. OVRLOAD pushed me into <strong>multiplayer networking</strong>, and 2ANEND into <strong>Unity 6 tools, telemetry and Wwise</strong>.</p>
+        <p>Underneath all of it is <strong>eight years of pixel art</strong>. I'm lead artist on Within Time, so art direction sits right next to the code for me, not after it.</p>
+      </div>
+
+      <div class="about-side">
+        <h3 class="side-label">Where I am</h3>
+        <ul class="roles">
+          <li><span>Founder and lead developer</span><span>Team INNERMINDS · Within Time</span></li>
+          <li><span>Solo developer</span><span>BCKSPCE · One Final Winter · OVRLOAD</span></li>
+          <li><span>Co-developer</span><span>2ANEND · tools, telemetry, audio</span></li>
+          <li><span>BSc Games Development</span><span>Final year · graduating 2027</span></li>
+        </ul>
+
+        <h3 class="side-label">Tools</h3>
+        <ul class="tools">
+          <li><img src="https://cdn.simpleicons.org/godotengine/111111" alt="" loading="lazy"><span>Godot</span></li>
+          <li><img src="https://cdn.simpleicons.org/unity/111111" alt="" loading="lazy"><span>Unity</span></li>
+          <li><img src="https://cdn.simpleicons.org/unrealengine/111111" alt="" loading="lazy"><span>Unreal</span></li>
+          <li><img src="https://cdn.simpleicons.org/aseprite/111111" alt="" loading="lazy"><span>Aseprite</span></li>
+          <li><b class="tool-text" aria-hidden="true">FL</b><span>FL Studio</span></li>
+          <li><img src="https://cdn.simpleicons.org/steam/111111" alt="" loading="lazy"><span>Steamworks</span></li>
+          <li><img class="ink" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-plain.svg" alt="" loading="lazy"><span>C#</span></li>
+          <li><img src="https://cdn.simpleicons.org/git/111111" alt="" loading="lazy"><span>Git</span></li>
+          <li><img src="https://cdn.simpleicons.org/html5/111111" alt="" loading="lazy"><span>HTML</span></li>
+        </ul>
+
+        <h3 class="side-label">Also good at</h3>
+        <ul class="tags">
+          <li>Project management</li><li>Team leadership</li><li>Systems design</li><li>Multiplayer networking</li><li>Tools programming</li><li>Art direction</li><li>Narrative design</li><li>UI and UX</li><li>Pixel art</li><li>Music composition</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="ascii-rule" aria-hidden="true"></div>
+      <pre class="ascii-art" aria-hidden="true">  .      ✦        *          .        ✧
+       *        .      ✧   .         *
+  ✧        .       *            ✦       .</pre>
+      <h2 class="contact-big">Work with me</h2>
+      <a class="mail" href="mailto:josephine05.business@gmail.com">josephine05.business@gmail.com</a>
+      <ul class="socials">
+        <li><a href="https://store.steampowered.com/publisher/lunavia" target="_blank" rel="noopener"><span>Steam</span><span>Lunavia publisher page</span></a></li>
+        <li><a href="https://lunavia.itch.io" target="_blank" rel="noopener"><span>itch.io</span><span>lunavia</span></a></li>
+        <li><a href="https://x.com/lunaviacc" target="_blank" rel="noopener"><span>X</span><span>@lunaviacc</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Josephine .B · Lunavia</span></footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Media viewer">
+  <div class="lb-stage">
+    <img id="lb-img" alt="">
+    <video id="lb-vid" controls playsinline preload="metadata" hidden></video>
+  </div>
+  <div class="lb-bar">
+    <p class="lb-meta"><span id="lb-title"></span><span id="lb-count"></span></p>
+    <p class="lb-alt" id="lb-alt"></p>
+    <div class="lb-btns">
+      <button type="button" class="deck-icon" data-lb="-1" aria-label="Previous still"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="deck-icon" data-lb="1" aria-label="Next still"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="deck-icon" data-lb="close" aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
-</section>
+</dialog>
 
-<div class="rule"></div>
-<footer>
-  <span class="foot-name">Josie Lunavia</span>
-  <span class="foot-copy">Game Developer · lunaviadev@gmail.com</span>
-</footer>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
+<canvas id="sky" aria-hidden="true"></canvas>
 
-<script>
-/* CAROUSEL */
-const track  = document.getElementById('car-track');
-const slides = track.querySelectorAll('.slide');
-const dots   = document.querySelectorAll('#dots .cdot');
-const vp     = document.querySelector('.carousel-viewport');
-let cur = 0, timer;
-
-function goTo(n) {
-  cur = (n + slides.length) % slides.length;
-  track.style.transform = `translateX(-${cur * (100 / slides.length)}%)`;
-  dots.forEach((d, i) => d.classList.toggle('on', i === cur));
-}
-
-document.getElementById('prev').addEventListener('click', () => { reset(); goTo(cur - 1); });
-document.getElementById('next').addEventListener('click', () => { reset(); goTo(cur + 1); });
-dots.forEach(d => d.addEventListener('click', () => { reset(); goTo(+d.dataset.i); }));
-vp.addEventListener('mouseenter', () => clearInterval(timer));
-vp.addEventListener('mouseleave', () => start());
-
-let sx = 0, dx = 0;
-track.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-track.addEventListener('touchmove',  e => { dx = e.touches[0].clientX - sx; }, { passive: true });
-track.addEventListener('touchend',   () => { if (Math.abs(dx) > 50) { reset(); goTo(cur + (dx < 0 ? 1 : -1)); } dx = 0; });
-
-function start() { timer = setInterval(() => goTo(cur + 1), 6500); }
-function reset() { clearInterval(timer); start(); }
-start();
-
-/* SCROLL REVEAL */
-const ro = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      e.target.style.transitionDelay = (i % 3) * 0.07 + 's';
-      e.target.classList.add('in');
-      ro.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
-document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-/* ACTIVE NAV */
-const nlinks = document.querySelectorAll('.nav-link');
-const secs   = document.querySelectorAll('section[id]');
-const navo = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      nlinks.forEach(l => l.classList.remove('active'));
-      const t = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
-      if (t) t.classList.add('active');
-    }
-  });
-}, { threshold: 0.4 });
-secs.forEach(s => navo.observe(s));
-
-/* DISCORD COPY */
-function copyDiscord() {
-  navigator.clipboard.writeText('lunavia.gd').catch(() => {});
-  const el = document.getElementById('disc-txt');
-  el.textContent = 'Copied!';
-  el.style.color = 'var(--accent)';
-  setTimeout(() => { el.textContent = 'Click to copy'; el.style.color = ''; }, 2000);
-}
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
 </script>
+<script src="assets/tar.js" defer></script>
+<script src="assets/psp.js" defer></script>
+<script src="assets/main.js" defer></script>
 </body>
 </html>
